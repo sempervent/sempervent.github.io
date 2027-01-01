@@ -65,6 +65,17 @@ def test_home_current_work_subset() -> None:
         assert f'id="{slug}"' in body, slug
 
 
+def test_generated_frontmatter_does_not_leak() -> None:
+    run_generate()
+    snippet = (ROOT / "docs" / "_generated" / "home-current-work.md").read_text(encoding="utf-8")
+    assert not snippet.lstrip().startswith("---")
+    assert "hide:" not in snippet
+    for rel in ("docs/projects/index.md", "docs/projects/documentation-sites.md"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert text.startswith("---\n"), rel
+        assert "hide:" in text.split("---", 2)[1]
+
+
 def test_parqonaut_accessible_buttons() -> None:
     run_generate()
     text = (ROOT / "docs" / "projects" / "index.md").read_text(encoding="utf-8")

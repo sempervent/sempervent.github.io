@@ -20,9 +20,9 @@ projects:
       jobs when objects live only in object storage.
     limitations: >-
       Repair paths depend on file damage type; not every corrupt footer can be
-      reconstructed automatically. Verify against copies before overwriting
-      production objects. Verify the published mdBook edition matches the
-      release you intend to run before overwriting production objects.
+      reconstructed automatically. Work from copies and confirm the published
+      mdBook edition matches the release you intend to run before overwriting
+      production objects.
     status: active
     category: engineering
     repo: https://github.com/sempervent/PARQONAUT
@@ -213,8 +213,8 @@ projects:
     name: MQTT Comparison
     summary: >-
       Multi-language MQTT publish/subscribe benchmarks — static reports and
-      methodology and historical static reports. Project root may 404 until
-      the next Pages deploy; use overview and reports under the site prefix.
+      methodology. The project root currently returns 404; use overview and
+      reports under the site prefix.
     docs: https://sempervent.github.io/mqtt-comparison/
     docs_entry_url: https://sempervent.github.io/mqtt-comparison/overview/
     docs_status: root_broken
@@ -242,8 +242,8 @@ projects:
   - slug: universe
     name: Universe
     summary: >-
-      Engine-agnostic cosmic visualization sandbox (README prototype); public
-      Pages root returned 404 at audit — docs pending owner decision.
+      Engine-agnostic cosmic visualization sandbox (README prototype). Public
+      Pages root currently returns 404.
     docs_status: pages_missing
     status: experimental
     category: games
@@ -333,8 +333,8 @@ projects:
   - slug: colony
     name: colony
     summary: >-
-      Rust colony simulation (Bevy/Tokio); MkDocs source exists, public Pages
-      root was 404 at audit.
+      Rust colony simulation (Bevy/Tokio); MkDocs source exists. Public Pages
+      root currently returns 404.
     docs: https://sempervent.github.io/colony/
     docs_status: pages_missing
     status: historical
@@ -347,8 +347,7 @@ projects:
   - slug: embers-of-the-earth
     name: Embers of the Earth
     summary: >-
-      Godot pixel-farming design; generic MkDocs template on Pages — exhibit
-      until build/run docs replace placeholders.
+      Godot pixel-farming design notes. Public Pages root currently returns 404.
     docs: https://sempervent.github.io/embers-of-the-earth/
     docs_status: pages_missing
     status: experimental
