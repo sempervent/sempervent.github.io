@@ -17,7 +17,7 @@ Open-source repositories and published doc sites. One card per project in the re
 <div class="project-card" id="blacklake-python" markdown="1">
 ### Blacklake (Python)
 
-Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search.
+Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search. Wave 2 restore-version docs + CLI alignment in PR #2.
 
 *Python · Maintained*
 

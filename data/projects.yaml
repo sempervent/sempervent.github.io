@@ -98,7 +98,7 @@ projects:
     name: Blacklake (Python)
     summary: >-
       Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation,
-      and Solr search.
+      and Solr search. Wave 2 restore-version docs + CLI alignment in PR #2.
     status: maintained
     category: engineering
     repo: https://github.com/sempervent/blacklake

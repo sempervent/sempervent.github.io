@@ -14,7 +14,7 @@ HTTP check dates come from the registry (`docs_verified_at`); uncopied URLs were
 | --- | --- | --- | --- |
 | Agent LLM Wiki Matrix | MkDocs notes comparing agentic coding tools and repo-local measurements. | [Documentation](https://sempervent.github.io/agent-llm-wiki-matrix/) | — |
 | ANTHROPOS | Seeded agent-based simulation for emergent social behavior — reproducible experiments and observatory exports; not claims about real societies. | [Documentation](https://sempervent.github.io/anthropos/) | — |
-| Blacklake (Python) | Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search. | [Documentation](https://sempervent.github.io/blacklake/) | — |
+| Blacklake (Python) | Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search. Wave 2 restore-version docs + CLI alignment in PR #2. | [Documentation](https://sempervent.github.io/blacklake/) | — |
 | Blacklake (Rust data portal) | Rust Axum portal and `blacklake` CLI for content-addressed artifacts on S3-compatible storage — separate from Python Blacklake dataset versioning. | [Documentation](https://sempervent.github.io/s3-rust-data-portal/) | — |
 | colony | Rust colony simulation (Bevy/Tokio); MkDocs source exists, public Pages root was 404 at audit. | [Documentation](https://sempervent.github.io/colony/) | — |
 | dots | Dotfiles and a `./dots` bootstrap for macOS and Linux — shared `shell/` helpers with bash and zsh profiles. | [Documentation](https://sempervent.github.io/dots/) | 2026-09 |

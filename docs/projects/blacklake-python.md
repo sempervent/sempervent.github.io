@@ -1,6 +1,6 @@
 ---
 title: Blacklake (Python)
-description: Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search.
+description: Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search. Wave 2 restore-version docs + CLI alignment in PR #2.
 hide:
   - edit
 search:
@@ -15,7 +15,7 @@ search:
 
 <span id="blacklake-python"></span>
 
-Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search.
+Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search. Wave 2 restore-version docs + CLI alignment in PR #2.
 
 *Python · Maintained*
 
