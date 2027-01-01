@@ -137,7 +137,7 @@ projects:
     name: Postgres Query Autopsy Tool
     summary: >-
       .NET CLI for PostgreSQL plan and workload inspection beyond a bare
-      `EXPLAIN`.
+      `EXPLAIN`. Wave 2 execution-plan docs draft in PR #6 (live site unchanged).
     status: experimental
     category: engineering
     repo: https://github.com/sempervent/postgres-query-autopsy-tool

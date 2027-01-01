@@ -26,6 +26,6 @@ HTTP check dates come from the registry (`docs_verified_at`); uncopied URLs were
 | music-rig | Home studio notes — patch routing, interfaces, MIDI, monitoring. | [Documentation](https://sempervent.github.io/music-rig/) | — |
 | OpenSAMPL | ORNL clock-probe aggregation and timing analysis (`ORNL/OpenSAMPL`). | [Documentation](https://ornl.github.io/OpenSAMPL/) | — |
 | PARQONAUT | Scan and repair Parquet files on disk or in S3-compatible storage — diagnose row-group damage, rewrite footers, validate before load. Use `prqnt` locally or submit a repair scan through the HTTP API. | [Documentation](https://sempervent.github.io/PARQONAUT/) | 2026-09 |
-| Postgres Query Autopsy Tool | .NET CLI for PostgreSQL plan and workload inspection beyond a bare `EXPLAIN`. | [Documentation](https://sempervent.github.io/postgres-query-autopsy-tool/) | — |
+| Postgres Query Autopsy Tool | .NET CLI for PostgreSQL plan and workload inspection beyond a bare `EXPLAIN`. Wave 2 execution-plan docs draft in PR #6 (live site unchanged). | [Documentation](https://sempervent.github.io/postgres-query-autopsy-tool/) | — |
 | Smart Farm Wiki | Homelab and sensor automation wiki. | [Documentation](https://sempervent.github.io/smart-farm-wiki/) | — |
 | Wildfire Smoke Risk Correlator | Geospatial layers linking wildfire smoke exposure to health-risk indicators. | [Documentation](https://sempervent.github.io/wildfire-smoke-risk-correlator/) | — |

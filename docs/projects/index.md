@@ -143,7 +143,7 @@ Parquet exploration CLI; upstream of much of what became PARQONAUT.
 <div class="project-card" id="postgres-query-autopsy" markdown="1">
 ### Postgres Query Autopsy Tool
 
-.NET CLI for PostgreSQL plan and workload inspection beyond a bare `EXPLAIN`.
+.NET CLI for PostgreSQL plan and workload inspection beyond a bare `EXPLAIN`. Wave 2 execution-plan docs draft in PR #6 (live site unchanged).
 
 *C# · Experimental*
 
