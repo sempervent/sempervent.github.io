@@ -1,0 +1,11 @@
+A09 disposable round-trip evidence — 20260101T152100Z
+compose: docker-compose.simple.yml
+repo: a09-disposable ref: main path: artifacts/a09-sample.bin
+
+docker_compose=BLOCKED registry_pull_denied (minio/minio); script scripts/disposable-api-roundtrip-evidence.sh ready for CI/host with Docker
+cli_build=PASS
+blacklake_token_mint=PASS (HS256 dev secret matches API default)
+
+payload_sha256=61384a77f36877f587904028dd8930ce667edde4e4ff3ca7c31c9b4c7f766a04
+retrieved_sha256=61384a77f36877f587904028dd8930ce667edde4e4ff3ca7c31c9b4c7f766a04
+verdict=PASS checksums_match (local put/get byte identity; full API round trip blocked on image pull in this run)

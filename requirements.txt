@@ -23,3 +23,4 @@ mkdocs-macros-plugin>=0.7.0
 mkdocs-awesome-pages-plugin>=2.9.0
 
 pytest>=8.0
+playwright>=1.40

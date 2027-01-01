@@ -1,0 +1,6 @@
+A09 docs strict build — local evidence (2026-01-01)
+repo: sempervent/s3-rust-data-portal
+branch: docs-portfolio-wave1-2027
+command: mkdocs build --strict
+result: PASS
+note: CI workflow updated to match test-docs.sh (--strict); prior docs.yml on PR branch used non-strict mkdocs build only.

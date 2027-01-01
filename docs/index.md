@@ -1,50 +1,38 @@
-<div class="hero-section" markdown="1">
-
-# Geospatial Systems, Data, and Strange Machinery
-
-Joshua N. Grant — geospatial systems architect. Most of my time goes to spatial data infrastructure; the rest shows up here as Rust tools, generative graphics, studio hardware, and small games.
-
-<div class="hero-actions" markdown="1">
-  [Projects →](projects/index.md){ .md-button .md-button--primary }
-  [Writing →](documentation.md){ .md-button .md-button--primary }
-  [About →](about.md){ .md-button }
-</div>
-
-</div>
-
 ---
+hide:
+  - toc
+title: Joshua N. Grant — geospatial systems and data
+description: Start with a slow PostGIS query, Parquet repair, or terrain-to-shader experiments — then browse projects and writing.
+---
+
+<div class="home-page" markdown="1">
+
+# Geospatial systems, data, and strange machinery
+
+I'm Joshua Grant. I build systems for working with maps, rasters, and large datasets. Sometimes the elevation data ends up in a WebGL shader.
+
+## Start here
+
+- **[Diagnose a slow PostGIS query](tutorials/database-data-engineering/postgis-geometry-indexing.md)** — Read the plan first, then decide whether the database or the client is the bottleneck.
+- **[Scan and repair Parquet files with PARQONAUT](projects/parqonaut.md)** — `prqnt` on disk or object storage, or the HTTP scan API.
+- **[Turn elevation data into glitch art](tutorials/just-for-fun/postgis-webgl-art.md)** — One DEM value traced into a fragment shader.
 
 ## Current work {#current-work}
 
 --8<-- "_generated/home-current-work.md"
 
-[Projects](projects/index.md) · [Documentation sites](projects/documentation-sites.md)
+[All projects](projects/index.md)
 
----
+## Selected writing
 
-## Writing
-
-Notes from production geospatial work, plus tutorials and longer essays. [Best practices](best-practices/index.md) for patterns and trade-offs; [tutorials](tutorials/index.md) for hands-on builds; [deep dives](deep-dives/index.md) for longer essays.
-
-[Architectural compass](start-here-architectural-paths.md)
-
-- [Geospatial system architecture](best-practices/geospatial/geospatial-system-design.md)
-- [PostGIS](best-practices/postgres/postgis-best-practices.md)
-- [Parquet](best-practices/database-data/parquet.md) · [GeoParquet](best-practices/database-data/geoparquet.md)
-- [System resilience & concurrency](best-practices/operations-monitoring/system-resilience-and-concurrency.md)
-
-[Recent additions](whats-new.md)
-
----
-
-## Strange machinery
-
-[MIDI rigs, Pi sample servers, PostGIS WebGL art, Kotlin particle sketches.](tutorials/just-for-fun/index.md)
-
----
+- [PostGIS geometry indexing](tutorials/database-data-engineering/postgis-geometry-indexing.md) · [Raster–vector workflows](tutorials/database-data-engineering/postgis-raster-vector-workflows.md)
+- [GeoParquet metadata](best-practices/database-data/geoparquet.md) · [Parquet repair patterns](best-practices/database-data/parquet.md)
+- [Writing index — pick by problem](documentation.md) · [Just for Fun](tutorials/just-for-fun/index.md)
 
 ## Contact
 
-[jngrant@live.com](mailto:jngrant@live.com) · [@sempervent](https://github.com/sempervent) · [LinkedIn](https://linkedin.com/in/joshuanagrant) · [Not Just a Datum](https://notjustadatum.blogspot.com)
+[jngrant@live.com](mailto:jngrant@live.com) · [@sempervent](https://github.com/sempervent) · [LinkedIn](https://linkedin.com/in/joshuanagrant)
 
 Personal site — not an ORNL publication. [About](about.md) · [Contact](getting-started.md)
+
+</div>

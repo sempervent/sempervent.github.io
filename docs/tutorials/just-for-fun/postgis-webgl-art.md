@@ -1,8 +1,22 @@
-# From Elevation Models to Shader Dreams: PostGIS + WebGL Glitch Art
+---
+title: PostGIS rasters to WebGL glitch art
+description: PostGIS WebGL — elevation samples become fragment-shader colors; one pixel traced from ST_Value into WebGL.
+tags:
+  - postgis
+  - webgl
+  - geospatial
+  - visualization
+search:
+  boost: 8
+---
 
-**Objective**: Master the intersection of geospatial data and creative technology by converting PostGIS raster data into WebGL-powered glitch art in the browser. When you need to explore creative applications of geospatial data, when you want to transform scientific datasets into artistic expressions, when you're curious about the intersection of cartography and digital art—PostGIS + WebGL becomes your weapon of choice.
+# PostGIS + WebGL glitch art
 
-Geospatial rasters aren't just for analysis—they can be reinterpreted as texture maps in a GPU pipeline. Let's transform elevation models, satellite imagery, and NDVI data into living, breathing digital art through the power of WebGL shaders.
+**What you get:** a canvas where DEM heights skew UV coordinates and channel split — pink/cyan fringing on ridges, smoother valleys unless you crank the displacement. No satellite pretty picture; the look is deliberate glitch.
+
+**One value's path:** Postgres stores a tiled raster → export a grayscale height PNG → WebGL uploads it as a texture → the fragment shader reads `texture2D(dem, uv).r` → that scalar drives offset and channel separation.
+
+Geospatial rasters are not only for analysis. They are oddly good texture maps when you treat elevation as parameters, not truth.
 
 ## 0) Prerequisites (Read Once, Live by Them)
 

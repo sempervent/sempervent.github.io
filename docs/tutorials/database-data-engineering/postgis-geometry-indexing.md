@@ -1,15 +1,25 @@
 ---
+title: Slow spatial query — PostGIS geometry indexing
+description: Diagnose a slow spatial query with EXPLAIN, then fix predicates, SRID discipline, and GiST versus SP-GiST before tuning autovacuum.
 tags:
   - geospatial
   - postgresql
   - performance
+  - slow spatial query
+  - postgis
+  - geometry
+  - indexing
+search:
+  boost: 10
 ---
 
-# PostGIS Geometry Indexing — Best Practices
+# PostGIS geometry indexing
 
-This tutorial is how I set up PostGIS geometry indexes so spatial queries stay fast and predictable. We enforce correct SRIDs, SARGable predicates, proper index classes (GiST/SP-GiST), ruthless query hygiene, and maintenance that doesn't lie.
+A **slow spatial query** often shows up when a map view takes several seconds to draw after every pan. That might be PostGIS scanning a whole table — or the browser choking on a half-million features. **Start with the query plan and the row count**, not assumptions.
 
-**TL;DR:** GiST on geometry + clean predicates wins most of the time. Don't wrap the indexed column in functions. Use KNN for nearest neighbors. Partition only when you must. Verify with EXPLAIN (ANALYZE, BUFFERS) or you're telling yourself bedtime stories.
+This is how I set up geometry indexes so spatial filters stay predictable: SRID discipline, SARGable predicates, GiST or SP-GiST where they match the predicate, and `EXPLAIN (ANALYZE, BUFFERS)` when someone claims it is “fast now.”
+
+**When a sequential scan is reasonable:** tiny tables, highly selective filters the planner cannot estimate, or maintenance windows where index build cost outweighs savings. Make that an explicit choice, not the default.
 
 ## 0. Pre-flight: Schema Discipline
 

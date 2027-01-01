@@ -7,9 +7,14 @@
 
 /* Main content area - comfortable reading width */
 .md-content__inner {
-  max-width: 75ch; /* Optimal line length for readability */
-  margin: 0 auto;
+  max-width: 72ch; /* ~65–75 character lines */
+  margin: 0;
   padding: 0 1rem;
+}
+
+/* Portfolio pages: slightly wider grids */
+.md-content__inner:has(.project-card-grid) {
+  max-width: min(90rem, 100%);
 }
 
 /* Increased line height for better readability */
@@ -144,15 +149,47 @@
    Hero Section (Landing Page)
    ============================================ */
 
+/* Home: left-aligned, no hero gradient — work links above the fold */
+.home-page {
+  text-align: left;
+  padding: 0.5rem 0 1rem;
+  max-width: 42rem;
+}
+
+.home-page h1 {
+  font-size: 1.85em;
+  line-height: 1.25;
+  margin: 0 0 0.65em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.home-page > p:first-of-type {
+  font-size: 1.05em;
+  line-height: 1.65;
+  margin-bottom: 1.25em;
+  max-width: 38rem;
+}
+
+.home-page h2 {
+  font-size: 1.15em;
+  margin-top: 1.75em;
+  margin-bottom: 0.5em;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.home-page .project-card-grid {
+  margin-top: 0.5em;
+}
+
 .hero-section {
-  text-align: center;
-  padding: 4em 2em 3em;
-  margin: -1rem -1rem 3rem;
-  background: linear-gradient(135deg, 
-    var(--md-primary-fg-color) 0%, 
-    var(--md-accent-fg-color) 100%);
-  color: var(--md-primary-bg-color);
-  border-radius: 0 0 12px 12px;
+  text-align: left;
+  padding: 1.25rem 0 1.5rem;
+  margin: 0 0 1.5rem;
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
 }
 
 .hero-section h1 {
