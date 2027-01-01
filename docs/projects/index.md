@@ -72,7 +72,7 @@ Scan and repair Parquet files on disk or in S3-compatible storage — diagnose r
 
 Seeded agent-based simulation for emergent social behavior — reproducible experiments and observatory exports; not claims about real societies.
 
-*Python · Experimental · docs: pages_missing*
+*Python · Experimental · docs: live*
 
 
 [ANTHROPOS documentation](https://sempervent.github.io/anthropos/){ .md-button .md-button--primary } [ANTHROPOS source](https://github.com/sempervent/anthropos){ .md-button }
@@ -106,11 +106,10 @@ Merges `.gitignore` fragments for polyglot repos.
 <div class="project-card" id="mqtt-comparison" markdown="1">
 ### MQTT Comparison
 
-Multi-language MQTT publish/subscribe benchmarks — static reports and methodology. The project root currently returns 404; use overview and reports under the site prefix.
+Multi-language MQTT publish/subscribe benchmarks — static reports and methodology.
 
-*Python · Experimental · docs: root_broken*
+*Python · Experimental · docs: live*
 
-Docs entry: [https://sempervent.github.io/mqtt-comparison/overview/](https://sempervent.github.io/mqtt-comparison/overview/)
 
 [MQTT Comparison documentation](https://sempervent.github.io/mqtt-comparison/){ .md-button .md-button--primary } [MQTT Comparison source](https://github.com/sempervent/mqtt-comparison){ .md-button }
 
@@ -259,12 +258,10 @@ Homelab and sensor automation wiki.
 <div class="project-card" id="cosmic-architect" markdown="1">
 ### Cosmic Architect
 
-Browser game about building planets; follows earlier pygame prototypes.
+Browser game about building planets; follows earlier pygame prototypes. Public GitHub source URL returned HTTP 404 at last check.
 
 *Python · Experimental*
 
-
-[Cosmic Architect source](https://github.com/sempervent/cosmic-architect){ .md-button }
 
 </div>
 
@@ -288,19 +285,19 @@ Godot pixel-farming design notes. Public Pages root currently returns 404.
 *Unknown · Experimental · docs: pages_missing*
 
 
-[Embers of the Earth documentation](https://sempervent.github.io/embers-of-the-earth/){ .md-button .md-button--primary } [Embers of the Earth source](https://github.com/sempervent/embers-of-the-earth){ .md-button }
+[Embers of the Earth source](https://github.com/sempervent/embers-of-the-earth){ .md-button }
 
 </div>
 
 <div class="project-card" id="universe" markdown="1">
 ### Universe
 
-Engine-agnostic cosmic visualization sandbox (README prototype). Public Pages root currently returns 404.
+Engine-agnostic cosmic visualization sandbox (README prototype).
 
-*Unknown · Experimental · docs: pages_missing*
+*Unknown · Experimental · docs: live*
 
 
-[Universe source](https://github.com/sempervent/universe){ .md-button }
+[Universe documentation](https://sempervent.github.io/universe/){ .md-button .md-button--primary } [Universe source](https://github.com/sempervent/universe){ .md-button }
 
 </div>
 
@@ -311,7 +308,7 @@ Engine-agnostic cosmic visualization sandbox (README prototype). Public Pages ro
 | --- | --- |
 | [colony](https://github.com/sempervent/colony) | Rust colony simulation (Bevy/Tokio); MkDocs source exists. Public Pages root currently returns 404. |
 | [Decentralized Content Reward System (DCRS)](https://github.com/sempervent/dcrs) | Web3-style content rewards prototype (Flask plus early chain experiments). |
-| [Genesis](https://github.com/sempervent/genesis) | pygame sketch driven by microphone input. |
+| Genesis | pygame sketch driven by microphone input. Public GitHub source URL returned HTTP 404 at last check. |
 | [parqknife](https://github.com/sempervent/parqknife) | Older Parquet CLI; folded into PARQONAUT. |
-| [This Is A Casino](https://github.com/sempervent/thisisacasino) | 2023 stack for semantic features and ML over market data. |
+| This Is A Casino | 2023 stack for semantic features and ML over market data. Public GitHub source URL returned HTTP 404 at last check. |
 | [Where I've Been](https://github.com/sempervent/whereivebeen) | Flask/Vue map of US counties visited. |

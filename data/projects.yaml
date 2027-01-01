@@ -5,7 +5,9 @@ schema_version: 1
 
 # Optional per-project docs fields (generator passes through to detail pages):
 #   docs_status: live | root_broken | pages_missing | historical_docs
-#   docs_entry_url: reachable path when root 404 (e.g. MQTT overview)
+#   docs_entry_url: reachable path when root 404
+# pages_missing docs URLs are kept for tracking but are not advertised as
+# working Documentation buttons. Omit repo when the public GitHub URL is 404.
 
 projects:
   - slug: parqonaut
@@ -27,7 +29,7 @@ projects:
     category: engineering
     repo: https://github.com/sempervent/PARQONAUT
     docs: https://sempervent.github.io/PARQONAUT/
-    docs_verified_at: "2026-09"
+    docs_verified_at: "2027-01-01"
     image: assets/projects/parqonaut-mascot.png
     image_alt: PARQONAUT mascot illustration
     featured: true
@@ -43,7 +45,7 @@ projects:
     category: infrastructure
     repo: https://github.com/sempervent/dots
     docs: https://sempervent.github.io/dots/
-    docs_verified_at: "2026-09"
+    docs_verified_at: "2027-01-01"
     featured: true
     current: true
     language: Shell
@@ -75,9 +77,9 @@ projects:
     name: Cosmic Architect
     summary: >-
       Browser game about building planets; follows earlier pygame prototypes.
+      Public GitHub source URL returned HTTP 404 at last check.
     status: experimental
     category: games
-    repo: https://github.com/sempervent/cosmic-architect
     featured: false
     current: false
     language: Python
@@ -90,6 +92,7 @@ projects:
     category: creative
     repo: https://github.com/sempervent/music-rig
     docs: https://sempervent.github.io/music-rig/
+    docs_verified_at: "2027-01-01"
     featured: false
     current: false
     language: Markdown
@@ -103,6 +106,7 @@ projects:
     category: engineering
     repo: https://github.com/sempervent/blacklake
     docs: https://sempervent.github.io/blacklake/
+    docs_verified_at: "2027-01-01"
     featured: true
     current: false
     language: Python
@@ -117,6 +121,7 @@ projects:
     repo: https://github.com/sempervent/s3-rust-data-portal
     docs: https://sempervent.github.io/s3-rust-data-portal/
     docs_status: live
+    docs_verified_at: "2027-01-01"
     featured: false
     current: false
     language: Rust
@@ -129,6 +134,7 @@ projects:
     category: engineering
     repo: https://github.com/sempervent/wildfire-smoke-risk-correlator
     docs: https://sempervent.github.io/wildfire-smoke-risk-correlator/
+    docs_verified_at: "2027-01-01"
     featured: false
     current: false
     language: Python
@@ -142,6 +148,7 @@ projects:
     category: engineering
     repo: https://github.com/sempervent/postgres-query-autopsy-tool
     docs: https://sempervent.github.io/postgres-query-autopsy-tool/
+    docs_verified_at: "2027-01-01"
     featured: false
     current: false
     language: C#
@@ -154,6 +161,7 @@ projects:
     category: engineering
     repo: https://github.com/sempervent/gi
     docs: https://sempervent.github.io/gi/
+    docs_verified_at: "2027-01-01"
     featured: false
     current: false
     language: Go
@@ -166,6 +174,7 @@ projects:
     category: documentation
     repo: https://github.com/sempervent/agent-llm-wiki-matrix
     docs: https://sempervent.github.io/agent-llm-wiki-matrix/
+    docs_verified_at: "2027-01-01"
     featured: false
     current: false
     language: Markdown
@@ -178,6 +187,7 @@ projects:
     category: documentation
     repo: https://github.com/sempervent/smart-farm-wiki
     docs: https://sempervent.github.io/smart-farm-wiki/
+    docs_verified_at: "2027-01-01"
     featured: false
     current: false
     language: Markdown
@@ -190,6 +200,7 @@ projects:
     category: documentation
     repo: https://github.com/sempervent/llm-wiki-template
     docs: https://sempervent.github.io/llm-wiki-template/
+    docs_verified_at: "2027-01-01"
     featured: false
     current: false
     language: Markdown
@@ -205,6 +216,7 @@ projects:
     repo: https://github.com/sempervent/generative-midi-workbench
     docs: https://sempervent.github.io/generative-midi-workbench/
     docs_status: live
+    docs_verified_at: "2027-01-01"
     featured: false
     current: false
     language: Python
@@ -213,11 +225,10 @@ projects:
     name: MQTT Comparison
     summary: >-
       Multi-language MQTT publish/subscribe benchmarks — static reports and
-      methodology. The project root currently returns 404; use overview and
-      reports under the site prefix.
+      methodology.
     docs: https://sempervent.github.io/mqtt-comparison/
-    docs_entry_url: https://sempervent.github.io/mqtt-comparison/overview/
-    docs_status: root_broken
+    docs_status: live
+    docs_verified_at: "2027-01-01"
     status: experimental
     category: engineering
     repo: https://github.com/sempervent/mqtt-comparison
@@ -231,7 +242,8 @@ projects:
       Seeded agent-based simulation for emergent social behavior — reproducible
       experiments and observatory exports; not claims about real societies.
     docs: https://sempervent.github.io/anthropos/
-    docs_status: pages_missing
+    docs_status: live
+    docs_verified_at: "2027-01-01"
     status: experimental
     category: engineering
     repo: https://github.com/sempervent/anthropos
@@ -242,9 +254,10 @@ projects:
   - slug: universe
     name: Universe
     summary: >-
-      Engine-agnostic cosmic visualization sandbox (README prototype). Public
-      Pages root currently returns 404.
-    docs_status: pages_missing
+      Engine-agnostic cosmic visualization sandbox (README prototype).
+    docs: https://sempervent.github.io/universe/
+    docs_status: live
+    docs_verified_at: "2027-01-01"
     status: experimental
     category: games
     repo: https://github.com/sempervent/universe
@@ -282,6 +295,7 @@ projects:
     category: engineering
     repo: https://github.com/ORNL/OpenSAMPL
     docs: https://ornl.github.io/OpenSAMPL/
+    docs_verified_at: "2027-01-01"
     featured: false
     current: false
     language: Python
@@ -300,10 +314,10 @@ projects:
   - slug: thisisacasino
     name: This Is A Casino
     summary: >-
-      2023 stack for semantic features and ML over market data.
+      2023 stack for semantic features and ML over market data. Public GitHub
+      source URL returned HTTP 404 at last check.
     status: historical
     category: engineering
-    repo: https://github.com/sempervent/thisisacasino
     featured: false
     current: false
     language: Python
@@ -322,10 +336,10 @@ projects:
   - slug: genesis-game
     name: Genesis
     summary: >-
-      pygame sketch driven by microphone input.
+      pygame sketch driven by microphone input. Public GitHub source URL
+      returned HTTP 404 at last check.
     status: historical
     category: games
-    repo: https://github.com/sempervent/genesis
     featured: false
     current: false
     language: Python
@@ -337,6 +351,7 @@ projects:
       root currently returns 404.
     docs: https://sempervent.github.io/colony/
     docs_status: pages_missing
+    docs_verified_at: "2027-01-01"
     status: historical
     category: games
     repo: https://github.com/sempervent/colony
@@ -350,6 +365,7 @@ projects:
       Godot pixel-farming design notes. Public Pages root currently returns 404.
     docs: https://sempervent.github.io/embers-of-the-earth/
     docs_status: pages_missing
+    docs_verified_at: "2027-01-01"
     status: experimental
     category: games
     repo: https://github.com/sempervent/embers-of-the-earth
