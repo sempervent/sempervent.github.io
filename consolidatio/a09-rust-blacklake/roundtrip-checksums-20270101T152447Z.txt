@@ -1,0 +1,6 @@
+A09 disposable round-trip evidence — 20270101T152447Z
+compose: docker-compose.simple.yml
+repo: a09-disposable ref: main path: artifacts/a09-sample.bin
+
+input_sha256=7fcbd62571491a3aa6b5a77840c7ab5a23807a88d84447812eb12ce9d17f34de
+Starting disposable stack…
