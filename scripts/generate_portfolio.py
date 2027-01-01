@@ -71,6 +71,36 @@ def link_button(label: str, url: str | None, *, primary: bool = False) -> str:
     return f"[{label}]({url}){{ .md-button }}"
 
 
+UNPUBLISHED_DOCS_STATUSES = frozenset({"pages_missing"})
+
+
+def published_docs_url(project: dict) -> str | None:
+    """Return a docs URL only when it is safe to advertise as live documentation."""
+    docs = project.get("docs")
+    if not docs:
+        return None
+    status = project.get("docs_status")
+    if status in UNPUBLISHED_DOCS_STATUSES:
+        return None
+    if status == "root_broken":
+        return project.get("docs_entry_url") or None
+    return str(docs)
+
+
+def documentation_site_cell(project: dict) -> str:
+    published = published_docs_url(project)
+    if published:
+        return f"[Documentation]({published})"
+    if project.get("docs_status") == "pages_missing":
+        repo = project.get("repo")
+        if repo:
+            return f"Pages 404; [source]({repo})"
+        return "Pages 404"
+    if project.get("docs_status") == "root_broken":
+        return "Root 404"
+    return "—"
+
+
 def card_heading(project: dict) -> str:
     if project.get("card_title"):
         return str(project["card_title"])
@@ -114,11 +144,11 @@ def project_card(project: dict, *, show_image: bool = False) -> str:
 
     name = project["name"]
     actions: list[str] = []
-    docs = project.get("docs")
+    docs_url = published_docs_url(project)
     repo = project.get("repo")
     demo = project.get("demo")
-    if docs:
-        actions.append(link_button(f"{name} documentation", docs, primary=True))
+    if docs_url:
+        actions.append(link_button(f"{name} documentation", docs_url, primary=True))
     if repo:
         actions.append(link_button(f"{name} source", repo))
     if demo:
@@ -252,9 +282,8 @@ def write_documentation_sites(projects: list[dict]) -> None:
     for p in with_docs:
         summary = str(p["summary"]).replace("|", "\\|").replace("\n", " ").strip()
         checked = p.get("docs_verified_at") or "—"
-        docs_url = p["docs"]
         lines.append(
-            f"| {p['name']} | {summary} | [Documentation]({docs_url}) | {checked} |"
+            f"| {p['name']} | {summary} | {documentation_site_cell(p)} | {checked} |"
         )
 
     lines.append("")
@@ -303,8 +332,9 @@ def write_featured_detail_pages(projects: list[dict]) -> None:
             lines.extend(["## Limits", "", str(p["limitations"]).strip(), ""])
 
         actions: list[str] = []
-        if p.get("docs"):
-            actions.append(link_button(f"{name} documentation", p["docs"], primary=True))
+        docs_url = published_docs_url(p)
+        if docs_url:
+            actions.append(link_button(f"{name} documentation", docs_url, primary=True))
         if p.get("repo"):
             actions.append(link_button(f"{name} source", p["repo"]))
         if actions:

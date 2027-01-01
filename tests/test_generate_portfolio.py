@@ -89,3 +89,73 @@ def test_blacklake_variants_distinct() -> None:
     index = (ROOT / "docs" / "projects" / "index.md").read_text(encoding="utf-8")
     assert 'id="blacklake-python"' in index
     assert 'id="s3-rust-data-portal"' in index
+
+
+def test_unpublished_docs_are_not_advertised_as_live() -> None:
+    run_generate()
+    index = (ROOT / "docs" / "projects" / "index.md").read_text(encoding="utf-8")
+    sites = (ROOT / "docs" / "projects" / "documentation-sites.md").read_text(
+        encoding="utf-8"
+    )
+    for url in (
+        "https://sempervent.github.io/colony/",
+        "https://sempervent.github.io/embers-of-the-earth/",
+    ):
+        assert f"]({url})" not in index
+        assert f"[Documentation]({url})" not in sites
+        assert url not in sites
+    assert "Embers of the Earth documentation" not in index
+    assert "colony documentation" not in index
+    assert "Pages 404; [source](https://github.com/sempervent/colony)" in sites
+    assert (
+        "Pages 404; [source](https://github.com/sempervent/embers-of-the-earth)"
+        in sites
+    )
+    assert "[Embers of the Earth source](https://github.com/sempervent/embers-of-the-earth)" in index
+    assert "[colony](https://github.com/sempervent/colony)" in index
+
+
+def test_live_repaired_docs_are_present() -> None:
+    run_generate()
+    index = (ROOT / "docs" / "projects" / "index.md").read_text(encoding="utf-8")
+    sites = (ROOT / "docs" / "projects" / "documentation-sites.md").read_text(
+        encoding="utf-8"
+    )
+    assert "docs: pages_missing" in index
+    assert 'id="anthropos"' in index
+    anthropos_block = index.split('id="anthropos"', 1)[1].split("</div>", 1)[0]
+    assert "docs: live" in anthropos_block
+    assert "pages_missing" not in anthropos_block
+    assert "[ANTHROPOS documentation](https://sempervent.github.io/anthropos/)" in index
+    universe_block = index.split('id="universe"', 1)[1].split("</div>", 1)[0]
+    assert "docs: live" in universe_block
+    assert "returns 404" not in universe_block
+    assert "[Universe documentation](https://sempervent.github.io/universe/)" in index
+    mqtt_block = index.split('id="mqtt-comparison"', 1)[1].split("</div>", 1)[0]
+    assert "docs: live" in mqtt_block
+    assert "root_broken" not in mqtt_block
+    assert "returns 404" not in mqtt_block
+    assert "[MQTT Comparison documentation](https://sempervent.github.io/mqtt-comparison/)" in index
+    assert "[Documentation](https://sempervent.github.io/universe/)" in sites
+    assert "[Documentation](https://sempervent.github.io/anthropos/)" in sites
+    assert "[Documentation](https://sempervent.github.io/mqtt-comparison/)" in sites
+
+
+def test_dead_public_source_urls_are_not_linked() -> None:
+    run_generate()
+    generated = []
+    for rel in (
+        "docs/projects/index.md",
+        "docs/projects/documentation-sites.md",
+        "docs/_generated/home-current-work.md",
+    ):
+        generated.append((ROOT / rel).read_text(encoding="utf-8"))
+    joined = "\n".join(generated)
+    for url in (
+        "https://github.com/sempervent/cosmic-architect",
+        "https://github.com/sempervent/genesis",
+        "https://github.com/sempervent/thisisacasino",
+    ):
+        assert url not in joined
+    assert "Cosmic Architect source" not in joined
+    assert "Public GitHub source URL returned HTTP 404" in joined
