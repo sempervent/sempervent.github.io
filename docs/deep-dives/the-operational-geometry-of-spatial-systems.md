@@ -5,6 +5,8 @@ tags:
   - data-engineering
   - spatial-systems
   - architecture
+search:
+  boost: 0.3
 ---
 
 # The Operational Geometry of Spatial Systems: Hex Grids, File Formats, and the Shape of Computation

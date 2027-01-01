@@ -1,8 +1,20 @@
-# PostGIS Raster Indexing & Coverage Mosaics — Best Practices
+---
+title: PostGIS raster indexing
+description: PostGIS raster indexing — tile envelopes, GiST on ST_ConvexHull, and window queries that stay inside intersecting tiles.
+tags:
+  - postgis
+  - raster
+  - indexing
+  - geospatial
+search:
+  boost: 8
+---
 
-This tutorial establishes the definitive approach to PostGIS raster handling that doesn't grind your server into dust. We enforce tiled storage, proper indexing, and queryable mosaics. Never stuff an entire GeoTIFF into one row; let the database breathe.
+# PostGIS raster indexing and coverage mosaics
 
-**Goal:** Handle rasters in PostGIS without performance degradation. Keep them tiled, indexed, and queryable as mosaics for efficient spatial operations.
+There is no single “correct” raster pipeline — only constraints you can measure. This page focuses on one window query: **find DEM tiles intersecting a map bbox, clip, and aggregate without unioning the world**.
+
+Tiling helps when intersect tests and clips touch a handful of rows. Smaller tiles mean **more rows**, hotter indexes, and more join overhead. Larger tiles mean **less index precision** and heavier per-tile clips. Start from how users draw boxes on the map, then pick tile dimensions.
 
 ## 0. Raster Columns: Schema Discipline
 

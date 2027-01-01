@@ -1,12 +1,19 @@
-# Raster–Vector Workflows in PostGIS
+---
+title: Raster–vector workflows in PostGIS
+description: Watershed elevation summaries, zonal stats across DEM tiles, and why averaging tile means lies on the map.
+search:
+  boost: 2
+---
 
-This tutorial establishes the definitive approach to raster-vector hybrid workflows in PostGIS that scale to production datasets. We combine rasters (DEM, coverage, land cover, imagery) with vectors (zones, polygons, points) for analysis without grinding your server into dust.
+# Raster–vector workflows in PostGIS
 
-**Why hybrid queries matter:** Zonal statistics enable watershed analysis, suitability modeling requires land cover extraction, and DEM sampling powers elevation-based routing. These workflows are the foundation of modern geospatial analysis.
+A watershed cuts across several elevation tiles. One tile might contribute nine pixels inside the polygon and its neighbor just one. If you average the two **tile means**, that lone pixel gets half the vote — even though it covers a tenth of the valid area.
 
-## 1. Zonal Statistics (vector polygons over raster tiles)
+This page is about asking for the right statistic (usually a **valid-pixel mean** or an **area-weighted** summary), clipping tiles before you aggregate, and catching mistakes that still look plausible on a map.
 
-### Example: average DEM elevation inside a watershed polygon
+## 1. Zonal statistics (polygons over raster tiles)
+
+### Example: mean DEM elevation inside a watershed polygon
 
 ```sql
 -- Performance trick: filter rasters by rast && geom before clipping
@@ -21,30 +28,42 @@ WHERE w.id = :watershed_id;
 
 **Why:** The `ST_Intersects` filter uses the raster envelope index to eliminate irrelevant tiles before expensive clipping operations. This prevents processing thousands of tiles that don't intersect the watershed.
 
-### Tile-by-tile vs union aggregation
+### Tile-by-tile aggregation (valid-pixel mean)
+
+Averaging per-tile `mean` values is **not** the watershed mean. Combine **sum** and **count** of valid pixels from each clipped tile, then divide once:
 
 ```sql
--- Tile-by-tile aggregation (preferred for large polygons)
-SELECT 
+-- Valid-pixel mean across clipped tiles (band 1, honor NoData on clip)
+SELECT
   w.id,
-  AVG(ST_SummaryStats(ST_Clip(d.rast, w.geom)).mean) as avg_elevation,
-  COUNT(*) as tile_count
+  SUM((stats).sum) / NULLIF(SUM((stats).count), 0) AS avg_elevation,
+  SUM((stats).count) AS valid_pixels,
+  COUNT(*) AS tiles_touched
 FROM watersheds w
 JOIN dem d ON ST_Intersects(d.rast, w.geom)
+CROSS JOIN LATERAL (
+  SELECT ST_SummaryStats(ST_Clip(d.rast, w.geom, TRUE), 1, TRUE) AS stats
+) AS clip_stats
 WHERE w.id = :watershed_id
 GROUP BY w.id;
+```
 
--- ST_Union approach (only for small polygons)
-SELECT 
+Toy check: one clipped tile contributes a single pixel of **100** (tile mean 100) and another contributes nine pixels of **0** (tile mean 0). `AVG(mean)` across tiles is **50**; the mean across **ten** valid pixels is **10**. Maps can look fine either way until you label the statistic.
+
+**Area-weighted** summaries matter when cell size varies or you convert to different units; the query above weights by **pixel count** when cells are square and equally sized.
+
+```sql
+-- ST_Union approach (small polygons only — memory heavy)
+SELECT
   w.id,
-  ST_SummaryStats(ST_Clip(ST_Union(d.rast), w.geom)) as elevation_stats
+  ST_SummaryStats(ST_Clip(ST_Union(d.rast), w.geom, TRUE), 1, TRUE) AS elevation_stats
 FROM watersheds w
 JOIN dem d ON ST_Intersects(d.rast, w.geom)
 WHERE w.id = :watershed_id
 GROUP BY w.id;
 ```
 
-**Why:** Tile-by-tile aggregation scales to large polygons without memory exhaustion. ST_Union works for small areas but fails on massive watersheds that intersect thousands of tiles.
+**Why:** Per-tile clip + sum/count scales to large polygons without materializing a union. `ST_Union` is fine for small zones; it fails when a watershed touches thousands of tiles.
 
 ## 2. Point Sampling (extract raster values at vector points)
 

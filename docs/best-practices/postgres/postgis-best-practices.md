@@ -6,14 +6,17 @@ tags:
 
 # PostGIS Best Practices
 
+## Start with the type your query actually measures
 
-## Core Principles
+Before you add indexes, decide whether the column should be **geometry** (planar, units = CRS units) or **geography** (ellipsoidal distance/area). Mixing types in predicates forces casts and hides bad plans.
 
-- **Spatial Indexing**: Use appropriate spatial indexes for performance
-- **Coordinate Systems**: Choose correct CRS for your use case
-- **Data Types**: Select optimal geometry vs geography types
-- **Query Optimization**: Optimize spatial queries for performance
-- **Data Quality**: Ensure spatial data integrity and validation
+| Question | Lean toward |
+| --- | --- |
+| Web map buffers in meters but data are lon/lat? | Transform to a metric CRS, or geography with eyes open on cost |
+| Nearest neighbor on a global point set? | Geography or partitioned geometry with tuned SRID |
+| Tile walking in Web Mercator? | `geometry` in 3857 (or your tiling CRS) |
+
+Then pick an index class that matches the predicate ([geometry indexing tutorial](../../tutorials/database-data-engineering/postgis-geometry-indexing.md)). Raster-heavy jobs use envelope indexes and tile clips ([raster indexing](../../tutorials/database-data-engineering/postgis-raster-indexing.md), [raster–vector](../../tutorials/database-data-engineering/postgis-raster-vector-workflows.md)).
 
 ## PostGIS Setup and Configuration
 

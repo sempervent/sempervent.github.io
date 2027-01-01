@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data" / "projects.yaml"
 
 STATUSES = frozenset({"active", "maintained", "experimental", "historical", "archived"})
+DOCS_STATUSES = frozenset({"live", "root_broken", "pages_missing", "historical_docs"})
+
 CATEGORIES = frozenset(
     {
         "engineering",
@@ -26,6 +28,7 @@ CATEGORIES = frozenset(
 )
 
 URL_RE = re.compile(r"^https?://", re.I)
+DATE_RE = re.compile(r"^\d{4}(-\d{2})?(-\d{2})?$")
 
 
 def load_registry() -> dict:
@@ -97,6 +100,25 @@ def validate_registry(data: dict) -> list[str]:
         demo = project.get("demo")
         if demo:
             validate_url(f"{prefix} ({slug}).demo", demo, errors)
+
+        verified = project.get("docs_verified_at")
+        if verified is not None and not DATE_RE.match(str(verified)):
+            errors.append(
+                f"{prefix} ({slug}): docs_verified_at must be YYYY or YYYY-MM or YYYY-MM-DD"
+            )
+
+        for opt in ("card_title", "usage_example", "limitations"):
+            val = project.get(opt)
+            if val is not None and not isinstance(val, str):
+                errors.append(f"{prefix} ({slug}): {opt} must be a string")
+
+        docs_status = project.get("docs_status")
+        if docs_status is not None and docs_status not in DOCS_STATUSES:
+            errors.append(f"{prefix} ({slug}): invalid docs_status {docs_status!r}")
+
+        entry = project.get("docs_entry_url")
+        if entry:
+            validate_url(f"{prefix} ({slug}).docs_entry_url", entry, errors)
 
     return errors
 

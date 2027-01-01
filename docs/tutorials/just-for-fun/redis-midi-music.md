@@ -1,8 +1,28 @@
-# When Redis Plays Music: Procedural MIDI Jams with Redis Streams + Web MIDI API
+---
+title: Redis MIDI — Streams and Web MIDI
+description: redis midi — one note from redis-cli through a WebSocket relay to a browser synth, and where to listen when it goes quiet.
+tags:
+  - redis-midi
+search:
+  boost: 5
+---
 
-**Objective**: Master the intersection of distributed systems and creative technology by using Redis Streams as a musical event bus and the Web MIDI API to generate procedural, collaborative music in the browser. When you need to explore creative applications of data streams, when you want to build collaborative music systems, when you're curious about the intersection of technology and art—Redis Streams + Web MIDI becomes your weapon of choice.
+# Redis Streams + Web MIDI
 
-Redis is usually for queues and caching—but it can also be a metronome for chaos. Let's use it to generate music by treating Redis Streams as a persistent musical event log that drives real-time MIDI synthesis in the browser.
+Redis can keep a log of notes. A small WebSocket relay sends each new entry to your browser, where Web MIDI passes it to a synth. **Start with one note.** If you hear silence, check whether the event reached the browser before you blame the synth.
+
+## Minimal path (one note end-to-end)
+
+1. Run Redis (`docker run -d --name redis-music -p 6379:6379 redis:7`).
+2. Start the Node relay below on port **8080**.
+3. Open the HTML page, allow MIDI, confirm status shows a device and WebSocket connected.
+4. Publish one event — quote `*` in the shell so bash/zsh do not expand it:
+
+```bash
+redis-cli XADD music '*' note C4 duration 500 velocity 100
+```
+
+You should see a `C4` flash in the page and hear a short tone. Field names must match what the relay forwards (`note`, `duration`, `velocity` as strings).
 
 ## 0) Prerequisites (Read Once, Live by Them)
 
@@ -59,12 +79,12 @@ docker exec redis-music redis-cli ping
 
 ```bash
 # Add a musical motif to the stream
-redis-cli XADD music * note C4 duration 500 velocity 100
+redis-cli XADD music '*' note C4 duration 500 velocity 100
 
 # Add a chord progression
-redis-cli XADD music * note E4 duration 1000 velocity 80
-redis-cli XADD music * note G4 duration 1000 velocity 80
-redis-cli XADD music * note C5 duration 1000 velocity 80
+redis-cli XADD music '*' note E4 duration 1000 velocity 80
+redis-cli XADD music '*' note G4 duration 1000 velocity 80
+redis-cli XADD music '*' note C5 duration 1000 velocity 80
 
 # Read from the stream
 redis-cli XREAD STREAMS music 0-0
@@ -79,7 +99,7 @@ redis-cli XREAD STREAMS music 0-0
 redis-cli XGROUP CREATE music musicians 0-0 MKSTREAM
 
 # Read from consumer group
-redis-cli XREADGROUP GROUP musicians browser1 COUNT 10 STREAMS music >
+redis-cli XREADGROUP GROUP musicians browser1 COUNT 10 STREAMS music '>'
 
 # Acknowledge processed messages
 redis-cli XACK music musicians 1640995200000-0
@@ -410,22 +430,22 @@ player.initialize();
 
 ```bash
 # Client 1: Add bass line
-redis-cli XADD music * note C3 duration 2000 velocity 80
-redis-cli XADD music * note F3 duration 2000 velocity 80
-redis-cli XADD music * note G3 duration 2000 velocity 80
-redis-cli XADD music * note C3 duration 2000 velocity 80
+redis-cli XADD music '*' note C3 duration 2000 velocity 80
+redis-cli XADD music '*' note F3 duration 2000 velocity 80
+redis-cli XADD music '*' note G3 duration 2000 velocity 80
+redis-cli XADD music '*' note C3 duration 2000 velocity 80
 
 # Client 2: Add melody
-redis-cli XADD music * note C5 duration 1000 velocity 100
-redis-cli XADD music * note E5 duration 1000 velocity 100
-redis-cli XADD music * note G5 duration 1000 velocity 100
-redis-cli XADD music * note C6 duration 1000 velocity 100
+redis-cli XADD music '*' note C5 duration 1000 velocity 100
+redis-cli XADD music '*' note E5 duration 1000 velocity 100
+redis-cli XADD music '*' note G5 duration 1000 velocity 100
+redis-cli XADD music '*' note C6 duration 1000 velocity 100
 
 # Client 3: Add rhythm
-redis-cli XADD music * note C4 duration 250 velocity 60
-redis-cli XADD music * note C4 duration 250 velocity 60
-redis-cli XADD music * note C4 duration 250 velocity 60
-redis-cli XADD music * note C4 duration 250 velocity 60
+redis-cli XADD music '*' note C4 duration 250 velocity 60
+redis-cli XADD music '*' note C4 duration 250 velocity 60
+redis-cli XADD music '*' note C4 duration 250 velocity 60
+redis-cli XADD music '*' note C4 duration 250 velocity 60
 ```
 
 **Why Collaborative Composition Matters**: Multiple clients can contribute to the same musical stream, creating emergent compositions. Understanding these patterns prevents musical chaos and enables structured collaboration.
@@ -446,7 +466,7 @@ redis-cli XTRIM music MAXLEN 1000
 redis-cli XGROUP CREATE music musicians 0-0 MKSTREAM
 
 # Read from consumer group
-redis-cli XREADGROUP GROUP musicians browser1 COUNT 10 STREAMS music >
+redis-cli XREADGROUP GROUP musicians browser1 COUNT 10 STREAMS music '>'
 ```
 
 **Why Stream Management Matters**: Proper stream management prevents memory issues and enables reliable musical event processing. Understanding these patterns prevents system overload and enables scalable musical collaboration.
@@ -586,10 +606,10 @@ metrics_to_music()
 
 ```bash
 # Create multiple streams for polyphonic music
-redis-cli XADD melody * note C5 duration 1000 velocity 100
-redis-cli XADD harmony * note E5 duration 1000 velocity 80
-redis-cli XADD bass * note C3 duration 2000 velocity 90
-redis-cli XADD rhythm * note C4 duration 500 velocity 60
+redis-cli XADD melody '*' note C5 duration 1000 velocity 100
+redis-cli XADD harmony '*' note E5 duration 1000 velocity 80
+redis-cli XADD bass '*' note C3 duration 2000 velocity 90
+redis-cli XADD rhythm '*' note C4 duration 500 velocity 60
 
 # Read from multiple streams
 redis-cli XREAD STREAMS melody harmony bass rhythm 0-0 0-0 0-0 0-0
@@ -636,7 +656,7 @@ setTimeout(() => {
 
 ```bash
 # Use structured event fields for consistency
-redis-cli XADD music * \
+redis-cli XADD music '*' \
     note C4 \
     duration 500 \
     velocity 100 \
@@ -652,7 +672,7 @@ redis-cli XADD music * \
 
 ```bash
 # Make idempotent replays safe by versioning notes
-redis-cli XADD music * \
+redis-cli XADD music '*' \
     note C4 \
     duration 500 \
     velocity 100 \
@@ -671,7 +691,7 @@ redis-cli XADD music * \
 docker run -d --name redis-music -p 6379:6379 redis:7
 
 # Add musical events
-redis-cli XADD music * note C4 duration 500 velocity 100
+redis-cli XADD music '*' note C4 duration 500 velocity 100
 
 # Start Node.js server
 node server.js
@@ -704,7 +724,7 @@ redis_midi_patterns = {
 ```javascript
 // Essential Redis MIDI operations
 // 1. Add musical event
-redis-cli XADD music * note C4 duration 500 velocity 100
+redis-cli XADD music '*' note C4 duration 500 velocity 100
 
 // 2. Read from stream
 redis-cli XREAD STREAMS music 0-0

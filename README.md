@@ -1,65 +1,48 @@
 # sempervent.github.io
-Sempervent Landing Page
 
-This repository uses [MkDocs](https://www.mkdocs.org/) with the [Material theme](https://squidfunk.github.io/mkdocs-material/) to generate documentation.
+Personal engineering site and technical writing, built with [MkDocs](https://www.mkdocs.org/) and [Material](https://squidfunk.github.io/mkdocs-material/), deployed to GitHub Pages.
 
-## Quick Start
+## Local development
 
-### Local Development
-
-1. Install MkDocs and dependencies:
-   ```bash
-   pip install mkdocs mkdocs-material
-   ```
-
-2. Run the development server:
-   ```bash
-   mkdocs serve
-   ```
-
-3. View the site at `http://127.0.0.1:8000`
-
-### Building the Site
-
-Validate the project registry and generate portfolio pages, then build:
+Use Python 3.11+ and install from `requirements.txt` (PyYAML, MkDocs, Material, plugins, pytest).
 
 ```bash
-pip install -r requirements.txt
-python scripts/validate_projects.py
-python scripts/generate_portfolio.py
-mkdocs build --strict
+python3.11 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/validate_projects.py
+.venv/bin/python scripts/generate_portfolio.py
+.venv/bin/mkdocs serve
 ```
 
-The generated site will be in the `site/` directory.
+Open `http://127.0.0.1:8000`.
+
+### Production-like build
+
+```bash
+.venv/bin/python scripts/validate_projects.py
+.venv/bin/python scripts/generate_portfolio.py
+.venv/bin/mkdocs build --clean --strict
+.venv/bin/python -m http.server 8765 --directory site --bind 127.0.0.1
+```
+
+Commit generated files under `docs/projects/` and `docs/_generated/` whenever `data/projects.yaml` changes. CI fails if regeneration was skipped.
+
+## Project registry
+
+`data/projects.yaml` is the single source of truth for portfolio cards on Home and Projects. Edit the registry, run `scripts/generate_portfolio.py`, then build. Do not hand-edit generated Markdown (banner at top marks generated files).
+
+## Tests
+
+```bash
+.venv/bin/pytest -q
+```
+
+Includes registry validation, portfolio invariants, redirects, theme palette, and writing lint.
 
 ## Deployment
 
-The site is automatically deployed to GitHub Pages when changes are pushed to the `main` branch using GitHub Actions.
-
-The workflow is defined in `.github/workflows/deploy-mkdocs.yml`.
-
-## Project Structure
-
-```
-.
-├── docs/                    # Documentation source files
-│   ├── index.md            # Home page
-│   ├── about.md            # About page
-│   ├── getting-started.md  # Getting started guide
-│   └── documentation.md    # Documentation page
-├── mkdocs.yml              # MkDocs configuration
-└── .github/
-    └── workflows/
-        └── deploy-mkdocs.yml  # GitHub Actions workflow
-```
-
-## Customization
-
-Edit the following files to customize your site:
-
-- `mkdocs.yml` - Site configuration, theme, navigation
-- `docs/*.md` - Page content (Markdown format)
+Pushes to `main` run `.github/workflows/deploy-mkdocs.yml` (validate, generate, pytest, strict build, Pages deploy). Pull requests run the same build and attach a downloadable `site/` artifact.
 
 ## License
 
-See [LICENSE](LICENSE) file for details.
+See [LICENSE](LICENSE).

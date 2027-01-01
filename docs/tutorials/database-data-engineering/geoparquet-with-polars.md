@@ -1,6 +1,15 @@
-# Storing, Using, and Optimizing GeoParquet with Polars
+---
+title: GeoParquet with Polars
+description: geoparquet polars walkthrough — read, write, and inspect geometry columns with Polars and Arrow metadata.
+tags:
+  - geoparquet-polars
+search:
+  boost: 5
+---
 
-This tutorial establishes the definitive approach to GeoParquet storage and querying with Polars for production-scale geospatial datasets. GeoParquet is the future of vector storage—columnar, efficient, cloud-native. Polars is a fast DataFrame engine that can exploit these structures without the memory overhead of traditional geospatial tools.
+# GeoParquet with Polars
+
+**GeoParquet + Polars** in one walkthrough: columnar storage, geometry columns, and read/write patterns — not a blanket replacement for every legacy shapefile workflow. GeoParquet is the future of vector storage—columnar, efficient, cloud-native. Polars is a fast DataFrame engine that can exploit these structures without the memory overhead of traditional geospatial tools.
 
 **Why this matters:** Traditional shapefiles and GeoJSON are dead weight in the cloud era. GeoParquet provides columnar storage with spatial metadata, while Polars delivers the performance needed for billion-point datasets without grinding your infrastructure into dust.
 

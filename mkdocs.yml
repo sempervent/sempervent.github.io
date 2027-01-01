@@ -571,6 +571,11 @@ plugins:
       enable_git_follow: false
       fallback_to_build_date: true
       type: timeago
+      exclude:
+        - projects/parqonaut.md
+        - projects/dots.md
+        - projects/numbrane.md
+        - projects/blacklake-python.md
   - minify:
       minify_html: true
       minify_js: true
