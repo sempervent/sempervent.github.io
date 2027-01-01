@@ -17,7 +17,7 @@ Open-source repositories and published doc sites. One card per project in the re
 <div class="project-card" id="blacklake-python" markdown="1">
 ### Blacklake (Python)
 
-Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search. Wave 2 restore-version docs + CLI alignment in PR #2.
+Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search. Distinguish from the Rust artifact portal (sibling project).
 
 *Python · Maintained*
 
@@ -106,7 +106,7 @@ Merges `.gitignore` fragments for polyglot repos.
 <div class="project-card" id="mqtt-comparison" markdown="1">
 ### MQTT Comparison
 
-Multi-language MQTT publish/subscribe benchmarks — static reports and methodology. Merged site root fix is in PR #2; until deploy, use overview and reports under the project prefix.
+Multi-language MQTT publish/subscribe benchmarks — static reports and methodology and historical static reports. Project root may 404 until the next Pages deploy; use overview and reports under the site prefix.
 
 *Python · Experimental · docs: root_broken*
 
@@ -143,7 +143,7 @@ Parquet exploration CLI; upstream of much of what became PARQONAUT.
 <div class="project-card" id="postgres-query-autopsy" markdown="1">
 ### Postgres Query Autopsy Tool
 
-.NET CLI for PostgreSQL plan and workload inspection beyond a bare `EXPLAIN`. Wave 2 execution-plan docs draft in PR #6 (live site unchanged).
+.NET CLI for PostgreSQL plan and workload inspection beyond a bare `EXPLAIN` — analyze and compare execution plans in the browser UI.
 
 *C# · Experimental*
 

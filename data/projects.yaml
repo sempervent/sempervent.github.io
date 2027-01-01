@@ -21,8 +21,8 @@ projects:
     limitations: >-
       Repair paths depend on file damage type; not every corrupt footer can be
       reconstructed automatically. Verify against copies before overwriting
-      production objects. Repair-first mdBook draft is on GitHub PR #32 (live
-      Pages still reflects default branch until merge).
+      production objects. Verify the published mdBook edition matches the
+      release you intend to run before overwriting production objects.
     status: active
     category: engineering
     repo: https://github.com/sempervent/PARQONAUT
@@ -98,7 +98,7 @@ projects:
     name: Blacklake (Python)
     summary: >-
       Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation,
-      and Solr search. Wave 2 restore-version docs + CLI alignment in PR #2.
+      and Solr search. Distinguish from the Rust artifact portal (sibling project).
     status: maintained
     category: engineering
     repo: https://github.com/sempervent/blacklake
@@ -137,7 +137,7 @@ projects:
     name: Postgres Query Autopsy Tool
     summary: >-
       .NET CLI for PostgreSQL plan and workload inspection beyond a bare
-      `EXPLAIN`. Wave 2 execution-plan docs draft in PR #6 (live site unchanged).
+      `EXPLAIN` — analyze and compare execution plans in the browser UI.
     status: experimental
     category: engineering
     repo: https://github.com/sempervent/postgres-query-autopsy-tool
@@ -213,8 +213,8 @@ projects:
     name: MQTT Comparison
     summary: >-
       Multi-language MQTT publish/subscribe benchmarks — static reports and
-      methodology. Merged site root fix is in PR #2; until deploy, use overview
-      and reports under the project prefix.
+      methodology and historical static reports. Project root may 404 until
+      the next Pages deploy; use overview and reports under the site prefix.
     docs: https://sempervent.github.io/mqtt-comparison/
     docs_entry_url: https://sempervent.github.io/mqtt-comparison/overview/
     docs_status: root_broken

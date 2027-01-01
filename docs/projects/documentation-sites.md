@@ -14,7 +14,7 @@ HTTP check dates come from the registry (`docs_verified_at`); uncopied URLs were
 | --- | --- | --- | --- |
 | Agent LLM Wiki Matrix | MkDocs notes comparing agentic coding tools and repo-local measurements. | [Documentation](https://sempervent.github.io/agent-llm-wiki-matrix/) | — |
 | ANTHROPOS | Seeded agent-based simulation for emergent social behavior — reproducible experiments and observatory exports; not claims about real societies. | [Documentation](https://sempervent.github.io/anthropos/) | — |
-| Blacklake (Python) | Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search. Wave 2 restore-version docs + CLI alignment in PR #2. | [Documentation](https://sempervent.github.io/blacklake/) | — |
+| Blacklake (Python) | Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search. Distinguish from the Rust artifact portal (sibling project). | [Documentation](https://sempervent.github.io/blacklake/) | — |
 | Blacklake (Rust data portal) | Rust Axum portal and `blacklake` CLI for content-addressed artifacts on S3-compatible storage — separate from Python Blacklake dataset versioning. | [Documentation](https://sempervent.github.io/s3-rust-data-portal/) | — |
 | colony | Rust colony simulation (Bevy/Tokio); MkDocs source exists, public Pages root was 404 at audit. | [Documentation](https://sempervent.github.io/colony/) | — |
 | dots | Dotfiles and a `./dots` bootstrap for macOS and Linux — shared `shell/` helpers with bash and zsh profiles. | [Documentation](https://sempervent.github.io/dots/) | 2026-09 |
@@ -22,10 +22,10 @@ HTTP check dates come from the registry (`docs_verified_at`); uncopied URLs were
 | Generative MIDI Workbench | MIDINecromancer — compose, preview, and export MIDI locally (FastAPI + Vue). GitHub Pages hosts documentation, not the running app. | [Documentation](https://sempervent.github.io/generative-midi-workbench/) | — |
 | gi | Merges `.gitignore` fragments for polyglot repos. | [Documentation](https://sempervent.github.io/gi/) | — |
 | LLM Wiki Template | MkDocs starter for team wikis and agent playbooks. | [Documentation](https://sempervent.github.io/llm-wiki-template/) | — |
-| MQTT Comparison | Multi-language MQTT publish/subscribe benchmarks — static reports and methodology. Merged site root fix is in PR #2; until deploy, use overview and reports under the project prefix. | [Documentation](https://sempervent.github.io/mqtt-comparison/) | — |
+| MQTT Comparison | Multi-language MQTT publish/subscribe benchmarks — static reports and methodology and historical static reports. Project root may 404 until the next Pages deploy; use overview and reports under the site prefix. | [Documentation](https://sempervent.github.io/mqtt-comparison/) | — |
 | music-rig | Home studio notes — patch routing, interfaces, MIDI, monitoring. | [Documentation](https://sempervent.github.io/music-rig/) | — |
 | OpenSAMPL | ORNL clock-probe aggregation and timing analysis (`ORNL/OpenSAMPL`). | [Documentation](https://ornl.github.io/OpenSAMPL/) | — |
 | PARQONAUT | Scan and repair Parquet files on disk or in S3-compatible storage — diagnose row-group damage, rewrite footers, validate before load. Use `prqnt` locally or submit a repair scan through the HTTP API. | [Documentation](https://sempervent.github.io/PARQONAUT/) | 2026-09 |
-| Postgres Query Autopsy Tool | .NET CLI for PostgreSQL plan and workload inspection beyond a bare `EXPLAIN`. Wave 2 execution-plan docs draft in PR #6 (live site unchanged). | [Documentation](https://sempervent.github.io/postgres-query-autopsy-tool/) | — |
+| Postgres Query Autopsy Tool | .NET CLI for PostgreSQL plan and workload inspection beyond a bare `EXPLAIN` — analyze and compare execution plans in the browser UI. | [Documentation](https://sempervent.github.io/postgres-query-autopsy-tool/) | — |
 | Smart Farm Wiki | Homelab and sensor automation wiki. | [Documentation](https://sempervent.github.io/smart-farm-wiki/) | — |
 | Wildfire Smoke Risk Correlator | Geospatial layers linking wildfire smoke exposure to health-risk indicators. | [Documentation](https://sempervent.github.io/wildfire-smoke-risk-correlator/) | — |
