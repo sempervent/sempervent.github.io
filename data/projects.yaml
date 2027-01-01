@@ -21,7 +21,8 @@ projects:
     limitations: >-
       Repair paths depend on file damage type; not every corrupt footer can be
       reconstructed automatically. Verify against copies before overwriting
-      production objects.
+      production objects. Repair-first mdBook draft is on GitHub PR #32 (live
+      Pages still reflects default branch until merge).
     status: active
     category: engineering
     repo: https://github.com/sempervent/PARQONAUT
@@ -212,7 +213,8 @@ projects:
     name: MQTT Comparison
     summary: >-
       Multi-language MQTT publish/subscribe benchmarks — static reports and
-      methodology; use overview and reports while project root is fixed.
+      methodology. Merged site root fix is in PR #2; until deploy, use overview
+      and reports under the project prefix.
     docs: https://sempervent.github.io/mqtt-comparison/
     docs_entry_url: https://sempervent.github.io/mqtt-comparison/overview/
     docs_status: root_broken

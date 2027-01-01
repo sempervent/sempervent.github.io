@@ -106,7 +106,7 @@ Merges `.gitignore` fragments for polyglot repos.
 <div class="project-card" id="mqtt-comparison" markdown="1">
 ### MQTT Comparison
 
-Multi-language MQTT publish/subscribe benchmarks — static reports and methodology; use overview and reports while project root is fixed.
+Multi-language MQTT publish/subscribe benchmarks — static reports and methodology. Merged site root fix is in PR #2; until deploy, use overview and reports under the project prefix.
 
 *Python · Experimental · docs: root_broken*
 

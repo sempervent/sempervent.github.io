@@ -25,7 +25,7 @@ Scan and repair Parquet files on disk or in S3-compatible storage — diagnose r
 
 ## Limits
 
-Repair paths depend on file damage type; not every corrupt footer can be reconstructed automatically. Verify against copies before overwriting production objects.
+Repair paths depend on file damage type; not every corrupt footer can be reconstructed automatically. Verify against copies before overwriting production objects. Repair-first mdBook draft is on GitHub PR #32 (live Pages still reflects default branch until merge).
 
 [PARQONAUT documentation](https://sempervent.github.io/PARQONAUT/){ .md-button .md-button--primary } [PARQONAUT source](https://github.com/sempervent/PARQONAUT){ .md-button }
 

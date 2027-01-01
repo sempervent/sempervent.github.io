@@ -22,7 +22,7 @@ HTTP check dates come from the registry (`docs_verified_at`); uncopied URLs were
 | Generative MIDI Workbench | MIDINecromancer — compose, preview, and export MIDI locally (FastAPI + Vue). GitHub Pages hosts documentation, not the running app. | [Documentation](https://sempervent.github.io/generative-midi-workbench/) | — |
 | gi | Merges `.gitignore` fragments for polyglot repos. | [Documentation](https://sempervent.github.io/gi/) | — |
 | LLM Wiki Template | MkDocs starter for team wikis and agent playbooks. | [Documentation](https://sempervent.github.io/llm-wiki-template/) | — |
-| MQTT Comparison | Multi-language MQTT publish/subscribe benchmarks — static reports and methodology; use overview and reports while project root is fixed. | [Documentation](https://sempervent.github.io/mqtt-comparison/) | — |
+| MQTT Comparison | Multi-language MQTT publish/subscribe benchmarks — static reports and methodology. Merged site root fix is in PR #2; until deploy, use overview and reports under the project prefix. | [Documentation](https://sempervent.github.io/mqtt-comparison/) | — |
 | music-rig | Home studio notes — patch routing, interfaces, MIDI, monitoring. | [Documentation](https://sempervent.github.io/music-rig/) | — |
 | OpenSAMPL | ORNL clock-probe aggregation and timing analysis (`ORNL/OpenSAMPL`). | [Documentation](https://ornl.github.io/OpenSAMPL/) | — |
 | PARQONAUT | Scan and repair Parquet files on disk or in S3-compatible storage — diagnose row-group damage, rewrite footers, validate before load. Use `prqnt` locally or submit a repair scan through the HTTP API. | [Documentation](https://sempervent.github.io/PARQONAUT/) | 2026-09 |
