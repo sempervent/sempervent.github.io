@@ -97,20 +97,19 @@ def test_unpublished_docs_are_not_advertised_as_live() -> None:
     sites = (ROOT / "docs" / "projects" / "documentation-sites.md").read_text(
         encoding="utf-8"
     )
-    for url in (
-        "https://sempervent.github.io/colony/",
-        "https://sempervent.github.io/embers-of-the-earth/",
-    ):
+    projects = load_registry()
+    unpublished = [
+        p
+        for p in projects
+        if p.get("docs") and p.get("docs_status") == "pages_missing"
+    ]
+    for p in unpublished:
+        url = p["docs"]
         assert f"]({url})" not in index
         assert f"[Documentation]({url})" not in sites
         assert url not in sites
-    assert "Embers of the Earth documentation" not in index
-    assert "colony documentation" not in index
-    assert "Pages 404; [source](https://github.com/sempervent/colony)" in sites
-    assert (
-        "Pages 404; [source](https://github.com/sempervent/embers-of-the-earth)"
-        in sites
-    )
+    assert "Pages 404" not in sites
+    assert "docs: pages_missing" not in index
     assert "[Embers of the Earth source](https://github.com/sempervent/embers-of-the-earth)" in index
     assert "[colony](https://github.com/sempervent/colony)" in index
 
@@ -121,7 +120,6 @@ def test_live_repaired_docs_are_present() -> None:
     sites = (ROOT / "docs" / "projects" / "documentation-sites.md").read_text(
         encoding="utf-8"
     )
-    assert "docs: pages_missing" in index
     assert 'id="anthropos"' in index
     anthropos_block = index.split('id="anthropos"', 1)[1].split("</div>", 1)[0]
     assert "docs: live" in anthropos_block
@@ -139,6 +137,54 @@ def test_live_repaired_docs_are_present() -> None:
     assert "[Documentation](https://sempervent.github.io/universe/)" in sites
     assert "[Documentation](https://sempervent.github.io/anthropos/)" in sites
     assert "[Documentation](https://sempervent.github.io/mqtt-comparison/)" in sites
+
+
+def test_wave3_live_docs_and_honest_product_status() -> None:
+    run_generate()
+    index = (ROOT / "docs" / "projects" / "index.md").read_text(encoding="utf-8")
+    sites = (ROOT / "docs" / "projects" / "documentation-sites.md").read_text(
+        encoding="utf-8"
+    )
+    projects = {p["slug"]: p for p in load_registry()}
+
+    gi = projects["gi"]
+    assert gi["language"] == "Python"
+    assert gi["docs"] == "https://sempervent.github.io/gi/"
+    gi_block = index.split('id="gi"', 1)[1].split("</div>", 1)[0]
+    assert "*Python · Maintained*" in gi_block
+    assert "Go ·" not in gi_block
+    assert "[gi documentation](https://sempervent.github.io/gi/)" in index
+    assert "[Documentation](https://sempervent.github.io/gi/)" in sites
+
+    colony = projects["colony"]
+    assert colony["docs_status"] == "live"
+    assert colony["status"] == "historical"
+    assert "Replay playback remains unverified" in colony["summary"]
+    assert "returns 404" not in colony["summary"]
+    assert "[Documentation](https://sempervent.github.io/colony/)" in index
+    assert "[Documentation](https://sempervent.github.io/colony/)" in sites
+    assert "Pages 404; [source](https://github.com/sempervent/colony)" not in sites
+
+    embers = projects["embers-of-the-earth"]
+    assert embers["docs_status"] == "live"
+    assert embers["status"] == "experimental"
+    assert "concept-stage" in embers["summary"]
+    assert "incomplete" in embers["summary"]
+    assert "returns 404" not in embers["summary"]
+    embers_block = index.split('id="embers-of-the-earth"', 1)[1].split("</div>", 1)[0]
+    assert "docs: live" in embers_block
+    assert "pages_missing" not in embers_block
+    assert "concept-stage" in embers_block
+    assert "incomplete" in embers_block
+    assert (
+        "[Embers of the Earth documentation](https://sempervent.github.io/embers-of-the-earth/)"
+        in index
+    )
+    assert "[Documentation](https://sempervent.github.io/embers-of-the-earth/)" in sites
+    assert (
+        "Pages 404; [source](https://github.com/sempervent/embers-of-the-earth)"
+        not in sites
+    )
 
 
 def test_dead_public_source_urls_are_not_linked() -> None:

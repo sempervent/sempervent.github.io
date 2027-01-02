@@ -182,6 +182,9 @@ def historical_list(projects: list[dict]) -> str:
         label = p["name"]
         if repo:
             label = f"[{label}]({repo})"
+        docs_url = published_docs_url(p)
+        if docs_url:
+            summary = f"{summary} [Documentation]({docs_url})"
         lines.append(f"| {label} | {summary} |")
     lines.append("")
     return "\n".join(lines)

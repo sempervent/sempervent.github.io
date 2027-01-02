@@ -161,10 +161,10 @@ projects:
     category: engineering
     repo: https://github.com/sempervent/gi
     docs: https://sempervent.github.io/gi/
-    docs_verified_at: "2027-01-01"
+    docs_verified_at: "2027-01-02"
     featured: false
     current: false
-    language: Go
+    language: Python
 
   - slug: agent-llm-wiki-matrix
     name: Agent LLM Wiki Matrix
@@ -347,11 +347,11 @@ projects:
   - slug: colony
     name: colony
     summary: >-
-      Rust colony simulation (Bevy/Tokio); MkDocs source exists. Public Pages
-      root currently returns 404.
+      Rust colony simulation (Bevy/Tokio). Public documentation is live.
+      Replay playback remains unverified.
     docs: https://sempervent.github.io/colony/
-    docs_status: pages_missing
-    docs_verified_at: "2027-01-01"
+    docs_status: live
+    docs_verified_at: "2027-01-02"
     status: historical
     category: games
     repo: https://github.com/sempervent/colony
@@ -362,10 +362,11 @@ projects:
   - slug: embers-of-the-earth
     name: Embers of the Earth
     summary: >-
-      Godot pixel-farming design notes. Public Pages root currently returns 404.
+      Godot farming concept-stage prototype. The current build is an incomplete
+      exhibit, not a finished game. Public documentation is live.
     docs: https://sempervent.github.io/embers-of-the-earth/
-    docs_status: pages_missing
-    docs_verified_at: "2027-01-01"
+    docs_status: live
+    docs_verified_at: "2027-01-02"
     status: experimental
     category: games
     repo: https://github.com/sempervent/embers-of-the-earth

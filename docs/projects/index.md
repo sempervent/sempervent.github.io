@@ -96,7 +96,7 @@ Rust Axum portal and `blacklake` CLI for content-addressed artifacts on S3-compa
 
 Merges `.gitignore` fragments for polyglot repos.
 
-*Go · Maintained*
+*Python · Maintained*
 
 
 [gi documentation](https://sempervent.github.io/gi/){ .md-button .md-button--primary } [gi source](https://github.com/sempervent/gi){ .md-button }
@@ -280,12 +280,12 @@ Cultivation game experiment related to Cosmic Architect.
 <div class="project-card" id="embers-of-the-earth" markdown="1">
 ### Embers of the Earth
 
-Godot pixel-farming design notes. Public Pages root currently returns 404.
+Godot farming concept-stage prototype. The current build is an incomplete exhibit, not a finished game. Public documentation is live.
 
-*Unknown · Experimental · docs: pages_missing*
+*Unknown · Experimental · docs: live*
 
 
-[Embers of the Earth source](https://github.com/sempervent/embers-of-the-earth){ .md-button }
+[Embers of the Earth documentation](https://sempervent.github.io/embers-of-the-earth/){ .md-button .md-button--primary } [Embers of the Earth source](https://github.com/sempervent/embers-of-the-earth){ .md-button }
 
 </div>
 
@@ -306,7 +306,7 @@ Engine-agnostic cosmic visualization sandbox (README prototype).
 
 | Project | Summary |
 | --- | --- |
-| [colony](https://github.com/sempervent/colony) | Rust colony simulation (Bevy/Tokio); MkDocs source exists. Public Pages root currently returns 404. |
+| [colony](https://github.com/sempervent/colony) | Rust colony simulation (Bevy/Tokio). Public documentation is live. Replay playback remains unverified. [Documentation](https://sempervent.github.io/colony/) |
 | [Decentralized Content Reward System (DCRS)](https://github.com/sempervent/dcrs) | Web3-style content rewards prototype (Flask plus early chain experiments). |
 | Genesis | pygame sketch driven by microphone input. Public GitHub source URL returned HTTP 404 at last check. |
 | [parqknife](https://github.com/sempervent/parqknife) | Older Parquet CLI; folded into PARQONAUT. |

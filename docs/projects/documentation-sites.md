@@ -16,11 +16,11 @@ HTTP check dates come from the registry (`docs_verified_at`); uncopied URLs were
 | ANTHROPOS | Seeded agent-based simulation for emergent social behavior — reproducible experiments and observatory exports; not claims about real societies. | [Documentation](https://sempervent.github.io/anthropos/) | 2027-01-01 |
 | Blacklake (Python) | Git-like dataset versioning on S3 with JSON-LD metadata, SHACL validation, and Solr search. Distinguish from the Rust artifact portal (sibling project). | [Documentation](https://sempervent.github.io/blacklake/) | 2027-01-01 |
 | Blacklake (Rust data portal) | Rust Axum portal and `blacklake` CLI for content-addressed artifacts on S3-compatible storage — separate from Python Blacklake dataset versioning. | [Documentation](https://sempervent.github.io/s3-rust-data-portal/) | 2027-01-01 |
-| colony | Rust colony simulation (Bevy/Tokio); MkDocs source exists. Public Pages root currently returns 404. | Pages 404; [source](https://github.com/sempervent/colony) | 2027-01-01 |
+| colony | Rust colony simulation (Bevy/Tokio). Public documentation is live. Replay playback remains unverified. | [Documentation](https://sempervent.github.io/colony/) | 2027-01-02 |
 | dots | Dotfiles and a `./dots` bootstrap for macOS and Linux — shared `shell/` helpers with bash and zsh profiles. | [Documentation](https://sempervent.github.io/dots/) | 2027-01-01 |
-| Embers of the Earth | Godot pixel-farming design notes. Public Pages root currently returns 404. | Pages 404; [source](https://github.com/sempervent/embers-of-the-earth) | 2027-01-01 |
+| Embers of the Earth | Godot farming concept-stage prototype. The current build is an incomplete exhibit, not a finished game. Public documentation is live. | [Documentation](https://sempervent.github.io/embers-of-the-earth/) | 2027-01-02 |
 | Generative MIDI Workbench | MIDINecromancer — compose, preview, and export MIDI locally (FastAPI + Vue). GitHub Pages hosts documentation, not the running app. | [Documentation](https://sempervent.github.io/generative-midi-workbench/) | 2027-01-01 |
-| gi | Merges `.gitignore` fragments for polyglot repos. | [Documentation](https://sempervent.github.io/gi/) | 2027-01-01 |
+| gi | Merges `.gitignore` fragments for polyglot repos. | [Documentation](https://sempervent.github.io/gi/) | 2027-01-02 |
 | LLM Wiki Template | MkDocs starter for team wikis and agent playbooks. | [Documentation](https://sempervent.github.io/llm-wiki-template/) | 2027-01-01 |
 | MQTT Comparison | Multi-language MQTT publish/subscribe benchmarks — static reports and methodology. | [Documentation](https://sempervent.github.io/mqtt-comparison/) | 2027-01-01 |
 | music-rig | Home studio notes — patch routing, interfaces, MIDI, monitoring. | [Documentation](https://sempervent.github.io/music-rig/) | 2027-01-01 |
